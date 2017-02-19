@@ -34,18 +34,19 @@ We separate out the configurable parameters of your architecture and provide in 
 ![parameters](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/parameters.JPG)
 
 
-1. Keyname - Key pair that will be used for IAM credentials
+### Keyname - Key pair that will be used for IAM credentials
 
 ![keyname](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/keyname.JPG)
 
 
-2. LinuxAMI - A list of AMIs for our linux webserver farm 
-3. WindowsAMI - A list of AMIs for our windows webserver farm 
+### LinuxAMI - A list of AMIs for our linux webserver farm 
+### WindowsAMI - A list of AMIs for our windows webserver farm 
+### InstanceType - Type of instances to use
 
 ![amitype](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/linuxami-windowsami-instancetype.JPG)
 
-4. InstanceType - Type of instances to use
-5. NumberOfServers - Min and Max servers for the Autoscaling group
+
+### NumberOfServers - Min and Max servers for the Autoscaling group
 
 ![numberofserver](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/numberofservers.JPG)
 
