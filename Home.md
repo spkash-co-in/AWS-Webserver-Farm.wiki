@@ -82,18 +82,18 @@ This forms the meat of your defintion. We will drill down to the VPC level that 
 ## Security Groups
 The next point of interest are the security groups which define rules on who can access what and which ports to open or close. In our example we are creating 
 
-1. LoadBalancerSecurityGroup
+### LoadBalancerSecurityGroup
   * We allow port 80 incoming traffic to this group from everywhere ("CidrIp": "0.0.0.0/0")
 
 ![LB security group](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/loadbalancesecuirtygroup.JPG)
 
-2. LinuxSecurityGroup
+### LinuxSecurityGroup
   * We allow port SSH (22) for this group from everywhere
   * We allow HTTP (80) traffic only from LoadBalancerSecurityGroup
 
 ![linux security group](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/linuxsecuritygroup.JPG)
 
-3. WindowsSecurityGroup. 
+### WindowsSecurityGroup. 
   * We allow port RDP (3389) for this group from everywhere
   * We allow HTTP (80) traffic only from LoadBalancerSecurityGroup
 
@@ -103,7 +103,7 @@ The next point of interest are the security groups which define rules on who can
 ## Launch Configuration
 Next we look at the Launch Configurations. We have the following defined
 
-1. LinuxLaunchConfiguration
+### LinuxLaunchConfiguration
     * Image ID
     * Instance Type
     * Security Group
@@ -115,7 +115,7 @@ Next we look at the Launch Configurations. We have the following defined
 ![linux launch config](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/linuxlaunchconfiguration.JPG)
 
 
-2. WindowsLaunchConfiguration
+### WindowsLaunchConfiguration
     * Image ID
     * Instance Type
     * Security Group
@@ -134,6 +134,7 @@ Now we create the loadbalancer for our setup that listens to HTTP incoming reque
 
 ![loadbalancer](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/loadbalancer.JPG)
 
+## LoadBalancer Health Checks
 The following snapshots details that the Loadbalancer is configured to listen to traffic on HTTP port 80. The HealthChecks sections states which URL of the instances the Loadbalancer uses to check the health of the instance.
 
 ![loadbalancer healthcheck](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/loadbalancerhealthcheck.JPG)
@@ -142,7 +143,7 @@ The following snapshots details that the Loadbalancer is configured to listen to
 ## Autoscaling Group
 Finally we configure the Autosacling group building on the LaunchConfigurations defined in the previous section. We create two Autoscaling Groups both joining the same LoadBalancer but starting in different subnets with different launch configurations.
 
-1. AutoscalingGroupLinux
+### AutoscalingGroupLinux
   * Loadbalancer
   * LaunchConfiguration
   * VPCZoneIdentifier indicates the subnet
@@ -151,7 +152,7 @@ Finally we configure the Autosacling group building on the LaunchConfigurations 
 ![linuxAS](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/linuxAS.JPG)
 
 
-2. AutoscalingGroupWindows
+### AutoscalingGroupWindows
   * Loadbalancer
   * LaunchConfiguration
   * VPCZoneIdentifier indicates the subnet
