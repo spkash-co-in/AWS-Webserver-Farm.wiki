@@ -39,9 +39,11 @@ We separate out the configurable parameters of your architecture and provide in 
 ![keyname](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/keyname.JPG)
 
 
-### LinuxAMI - A list of AMIs for our linux webserver farm 
-### WindowsAMI - A list of AMIs for our windows webserver farm 
-### InstanceType - Type of instances to use
+### AMI and Instance Type 
+
+1. LinuxAMI - A list of AMIs for our linux webserver farm 
+2. WindowsAMI - A list of AMIs for our windows webserver farm 
+3. InstanceType - Type of instances to use
 
 ![amitype](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/linuxami-windowsami-instancetype.JPG)
 
@@ -57,10 +59,13 @@ We separate out the configurable parameters of your architecture and provide in 
 ## Resources
 This forms the meat of your defintion. We will drill down to the VPC level that will help us grasp the infrastructure conceptually. We are creating a VPC with two subnets - one for linux boxes and one for windows boxes. The snapshot below provides more details.
 
-![vpc](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/vpc.JPG)
+
 
 
 ## VPC and Subnet
+
+![vpc](https://github.com/spkash-co-in/AWS-Webserver-Farm/blob/master/vpc.JPG)
+
 * VPC --> "CidrBlock": "172.31.0.0/16"
   * SubnetLinux
     * AZ --> "AvailabilityZone": "ap-southeast-1a"
